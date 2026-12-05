@@ -4,7 +4,7 @@
 FROM mcr.microsoft.com/devcontainers/base:bookworm
 
 # Essential dependencies.
-COPY ./uni-get-dependencies.sh /tmp/
+COPY ./scripts/uni-get-dependencies.sh /tmp/
 RUN /tmp/uni-get-dependencies.sh
 
 # Debuggers.

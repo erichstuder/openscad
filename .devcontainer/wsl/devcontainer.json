@@ -1,10 +1,8 @@
 {
-  "name": "OpenSCAD (Debian)",
+  "name": "wsl",
   "build": {
-    "dockerfile": "Dockerfile",
-    // Build docker container using the scripts directory as context,
-    // in order that it can copy the install dependencies script.
-    "context": "../scripts"
+    "dockerfile": "../Dockerfile",
+    "context": "../.."
   },
 
   // Sanity check on startup.
@@ -37,15 +35,41 @@
     I expect eventually that support for GUI apps in Dev Containers will get better and
     more consistent between tools, and hopefully some of this configuration can be removed.
   */
+  // "runArgs": [
+  //   "--network=host",
+  //   // Required for accelerated 3D.
+  //   "--device=/dev/dri"
+  //   // Uncomment if using in devcontainer CLI or other IDE which doesn't set these automatically.
+  //   //"--env=DISPLAY=${localEnv:DISPLAY}",
+  //   //"--env=WAYLAND_DISPLAY=${localEnv:WAYLAND_DISPLAY}",
+  // ],/*,
+  // "mounts": [
+  //   "source=${localEnv:XAUTHORITY},target=/home/vscode/.Xauthority,type=bind,consistency=cached"
+  // ]*/
+
+  // "mounts": [
+  //   "source=/tmp/.X11-unix,target=/tmp/.X11-unix,type=bind,consistency=cached",
+  //   "source=/mnt/wslg,target=/mnt/wslg,type=bind,consistency=cached"
+  // ],
+  // "containerEnv": {
+  //   "DISPLAY": "${localEnv:DISPLAY}",
+  //   "WAYLAND_DISPLAY": "${localEnv:WAYLAND_DISPLAY}",
+  //   "XDG_RUNTIME_DIR": "${localEnv:XDG_RUNTIME_DIR}",
+  //   "PULSE_SERVER": "${localEnv:PULSE_SERVER}"
+  // }
+
+
   "runArgs": [
-    "--network=host",
-    // Required for accelerated 3D.
     "--device=/dev/dri"
-    // Uncomment if using in devcontainer CLI or other IDE which doesn't set these automatically.
-    //"--env=DISPLAY=${localEnv:DISPLAY}",
-    //"--env=WAYLAND_DISPLAY=${localEnv:WAYLAND_DISPLAY}",
   ],
   "mounts": [
-    "source=${localEnv:XAUTHORITY},target=/home/vscode/.Xauthority,type=bind,consistency=cached"
-  ]
+    "source=/tmp/.X11-unix,target=/tmp/.X11-unix,type=bind",
+    "source=/mnt/wslg,target=/mnt/wslg,type=bind"
+  ],
+  "containerEnv": {
+    "DISPLAY": "${localEnv:DISPLAY}",
+    "WAYLAND_DISPLAY": "${localEnv:WAYLAND_DISPLAY}",
+    "XDG_RUNTIME_DIR": "${localEnv:XDG_RUNTIME_DIR}",
+    "PULSE_SERVER": "${localEnv:PULSE_SERVER}"
+  }
 }
