@@ -11,4 +11,6 @@ RUN apt-get update && apt-get -y install gdb lldb
 RUN apt-get update && apt-get -y install cmake python3 python3-venv python3-pip
 
 # Convenience Tools.
-RUN apt-get update && apt-get -y install tig
+RUN apt-get update && apt-get -y install \
+    tig \
+    mesa-utils
