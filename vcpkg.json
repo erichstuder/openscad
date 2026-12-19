@@ -1,9 +1,13 @@
 {
   "name": "openscad",
   "version-string": "1.0.0",
+  "builtin-baseline": "9eec002df1cd109f8f104cd966a763daf9751489",
   "dependencies": [
     "boost-regex",
     "boost-program-options",
+    "boost-beast",
+    "boost-assign",
+    "boost-dll",
     "eigen3",
     "cgal",
     "cairo",
@@ -16,6 +20,10 @@
     "glib",
     "gperf",
     "qscintilla",
-    "tbb"
+    "tbb",
+    "lib3mf",
+    "qt5compat",
+    "qtmultimedia",
+    "qtsvg"
   ]
 }

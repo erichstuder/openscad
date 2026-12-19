@@ -1,0 +1,28 @@
+{
+    "version": 3,
+    "configurePresets": [
+        {
+            "name": "windows-x64-debug-short",
+            "displayName": "Windows x64 Debug (short build path)",
+            "inherits": "windows-x64-debug",
+            "binaryDir": "C:/b",
+            "installDir": "C:/b/install",
+            "cacheVariables": {
+                "VCPKG_INSTALLED_DIR": "C:/b/vcpkg_installed",
+                "HARFBUZZ_LIBRARY_DEBUG": "C:/b/vcpkg_installed/x64-windows/debug/lib/harfbuzz.lib",
+                "HARFBUZZ_LIBRARY_RELEASE": "C:/b/vcpkg_installed/x64-windows/lib/harfbuzz.lib"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "windows-x64-debug-short",
+            "configurePreset": "windows-x64-debug-short",
+            "condition": {
+                "type": "equals",
+                "lhs": "${hostSystemName}",
+                "rhs": "Windows"
+            }
+        }
+    ]
+}

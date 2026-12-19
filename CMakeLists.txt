@@ -755,6 +755,21 @@ else()
   message(STATUS "Cairo: disabled per user request")
 endif()
 
+if(CMAKE_HOST_SYSTEM_NAME STREQUAL "Windows")
+  include(FetchContent)
+  FetchContent_Declare(
+    winflexbison
+    URL "https://github.com/lexxmark/winflexbison/releases/download/v2.5.26/win_flex_bison-2.5.26.zip"
+    URL_HASH SHA256=d6b348e63ef2a1101298ace92f70db4ce917af9ac85afd4e822bea9aa7f9e18a
+    DOWNLOAD_EXTRACT_TIMESTAMP FALSE
+  )
+  FetchContent_MakeAvailable(winflexbison)
+
+  # Point CMake's FindFLEX and FindBISON modules to the extracted folder
+  set(FLEX_ROOT "${winflexbison_SOURCE_DIR}")
+  set(BISON_ROOT "${winflexbison_SOURCE_DIR}")
+endif()
+
 find_package(FLEX REQUIRED QUIET)
 message(STATUS "Flex: ${FLEX_VERSION}")
 
