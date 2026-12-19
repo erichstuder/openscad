@@ -36,6 +36,7 @@
 #endif
 #include <libintl.h>
 
+#include <algorithm>
 #include <array>
 #include <boost/algorithm/string/case_conv.hpp>
 #include <boost/algorithm/string/classification.hpp>
@@ -348,7 +349,8 @@ Camera get_camera(const po::variables_map& vm)
         }
         camera.setup(cam_parameters);
       } catch (boost::bad_lexical_cast&) {
-        LOG("Camera setup requires numbers as parameters");
+        LOG(message_group::Error, "Camera setup requires numbers as parameters");
+        exit(1);
       }
     } else {
       LOG(message_group::Error,
@@ -393,7 +395,8 @@ Camera get_camera(const po::variables_map& vm)
         camera.pixel_width = w;
         camera.pixel_height = h;
       } catch (boost::bad_lexical_cast&) {
-        LOG("Need 2 numbers for imgsize");
+        LOG(message_group::Error, "Need 2 numbers for imgsize");
+        exit(1);
       }
     }
   }
@@ -855,6 +858,31 @@ void localization_init()
   }
 }
 
+/*
+   --render and --preview take an optional value, and boost would take the next argument as that
+   value, e.g. the input file in "--render file.scad". Unless the next argument is one of their
+   known values, pass their (empty) implicit value explicitly as the next argument.
+ */
+static std::vector<std::string> optionalValuesAdjacent(int argc, char **argv)
+{
+  // Note: "cgal" is here for backwards compatibility, can probably be removed soon
+  const std::map<std::string, std::vector<std::string>> knownValues = {
+    {"--render", {"force", "cgal"}},
+    {"--preview", {"throwntogether"}},
+  };
+  std::vector<std::string> args(argv + 1, argv + argc);
+  for (size_t i = 0; i < args.size(); ++i) {
+    auto it = knownValues.find(args[i]);
+    if (it == knownValues.end()) continue;
+    const auto& values = it->second;
+    if (i + 1 == args.size() || std::find(values.begin(), values.end(), args[i + 1]) == values.end()) {
+      args.insert(args.begin() + i + 1, "");
+    }
+    ++i;  // Skip the value
+  }
+  return args;
+}
+
 #ifdef Q_OS_MACOS
 std::pair<std::string, std::string> customSyntax(const std::string& s)
 {
@@ -950,7 +978,7 @@ int openscad_main(int argc, char **argv)
       "default so asciistl should be explicitly specified in scripts when needed.\n")
     ("o,o", po::value<std::vector<std::string>>(),
       "output specified file instead of running the GUI. The file extension specifies the type: stl, "
-      "off, wrl, 3mf, csg, dxf, svg, pdf, png, echo, ast, term, nef3, nefdbg, param, pov. May be "
+      "off, obj, wrl, 3mf, csg, dxf, svg, pdf, png, echo, ast, term, nef3, nefdbg, param, pov. May be "
       "used multiple times for different exports. Use '-' for stdout.\n")
     ("O,O", po::value<std::vector<std::string>>(),
       "pass settings value to the file export using the format section/key=value, e.g "
@@ -1054,7 +1082,7 @@ int openscad_main(int argc, char **argv)
 
   po::variables_map vm;
   try {
-    po::store(po::command_line_parser(argc, argv)
+    po::store(po::command_line_parser(optionalValuesAdjacent(argc, argv))
                 .options(all_options)
                 .positional(p)
                 .extra_parser(customSyntax)
@@ -1108,7 +1136,8 @@ int openscad_main(int argc, char **argv)
       try {
         (*(flag.second) = flagConvert(opt));
       } catch (const std::runtime_error& e) {
-        LOG("Could not parse '--%1$s %2$s' as flag", name, opt);
+        LOG(message_group::Error, "Could not parse '--%1$s %2$s' as flag", name, opt);
+        return 1;
       }
     }
   }
