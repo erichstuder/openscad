@@ -8,6 +8,7 @@
     "boost-beast",
     "boost-assign",
     "boost-dll",
+    "boost-nowide",
     "eigen3",
     "cgal",
     "cairo",

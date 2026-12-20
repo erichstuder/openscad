@@ -360,6 +360,8 @@ struct LocalAppParameter {
   operator bool() const { return type != LocalAppParameterType::invalid; }
 };
 
+std::istream& operator>>(std::istream& stream, LocalAppParameter& param);
+
 template <typename item_type>
 class SettingsEntryList : public SettingsEntry<std::vector<item_type>>
 {
