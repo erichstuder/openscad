@@ -5,20 +5,17 @@
             "name": "windows-vs2022-v143-debug-short",
             "displayName": "Windows VS 2022 MSVC v143 x64 Debug (short path)",
             "inherits": "windows-x64-debug",
-            "binaryDir": "C:/b",
-            "installDir": "C:/b/install",
+            "binaryDir": "${sourceDir}/out/build/${presetName}",
+            "installDir": "${sourceDir}/out/install/${presetName}",
             "toolset": {
                 "value": "version=14.44",
                 "strategy": "external"
             },
             "environment": {
-                "PATH": "C:/Program Files/Git/bin;C:/b/vcpkg_installed/x64-windows/tools/gettext/bin;$penv{PATH}"
+                "PATH": "C:/Program Files/Git/bin;${sourceDir}/out/build/${presetName}/vcpkg_installed/x64-windows/tools/gettext/bin;$penv{PATH}"
             },
             "cacheVariables": {
                 "CMAKE_TOOLCHAIN_FILE": "C:/Program Files/Microsoft Visual Studio/18/Community/VC/vcpkg/scripts/buildsystems/vcpkg.cmake",
-                "VCPKG_INSTALLED_DIR": "C:/b/vcpkg_installed",
-                "HARFBUZZ_LIBRARY_DEBUG": "C:/b/vcpkg_installed/x64-windows/debug/lib/harfbuzz.lib",
-                "HARFBUZZ_LIBRARY_RELEASE": "C:/b/vcpkg_installed/x64-windows/lib/harfbuzz.lib",
                 "CMAKE_CXX_FLAGS": "/EHsc",
                 "CMAKE_EXE_LINKER_FLAGS": "/MANIFEST:NO",
                 "SHELL_EXE": "C:/Program Files/Git/bin/bash.exe"
