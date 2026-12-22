@@ -2,17 +2,16 @@
     "version": 3,
     "configurePresets": [
         {
-            "name": "windows-vs2022-v143-debug-short",
-            "displayName": "Windows VS 2022 MSVC v143 x64 Debug (short path)",
+            "name": "windows-vs2022-v143-debug",
+            "displayName": "Windows VS 2022 MSVC v143 x64 Debug",
             "inherits": "windows-x64-debug",
-            "binaryDir": "${sourceDir}/out/build/${presetName}",
-            "installDir": "${sourceDir}/out/install/${presetName}",
+            "binaryDir": "${sourceDir}/build/${presetName}",
             "toolset": {
                 "value": "version=14.44",
                 "strategy": "external"
             },
             "environment": {
-                "PATH": "C:/Program Files/Git/bin;${sourceDir}/out/build/${presetName}/vcpkg_installed/x64-windows/tools/gettext/bin;$penv{PATH}"
+                "PATH": "C:/Program Files/Git/bin;${sourceDir}/build/${presetName}/vcpkg_installed/x64-windows/tools/gettext/bin;$penv{PATH}"
             },
             "cacheVariables": {
                 "CMAKE_TOOLCHAIN_FILE": "C:/Program Files/Microsoft Visual Studio/18/Community/VC/vcpkg/scripts/buildsystems/vcpkg.cmake",
@@ -24,8 +23,8 @@
     ],
     "buildPresets": [
         {
-            "name": "windows-vs2022-v143-debug-short",
-            "configurePreset": "windows-vs2022-v143-debug-short",
+            "name": "windows-vs2022-v143-debug",
+            "configurePreset": "windows-vs2022-v143-debug",
             "condition": {
                 "type": "equals",
                 "lhs": "${hostSystemName}",
