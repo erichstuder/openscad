@@ -1,0 +1,57 @@
+name: Build All CMake Presets
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: ${{ matrix.preset }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - preset: windows-x64-debug
+            os: windows-2022
+            arch: x64
+          - preset: windows-x64-release
+            os: windows-2022
+            arch: x64
+          - preset: windows-x86-debug
+            os: windows-2022
+            arch: amd64_x86
+          - preset: windows-x86-release
+            os: windows-2022
+            arch: amd64_x86
+          # linux will run from devcontainers and will be added later.
+          # - preset: linux-debug
+          #   os: ubuntu-latest
+          # - preset: linux-release
+          #   os: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup MSVC v143 (Windows)
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: ${{ matrix.arch }}
+
+      # Linux will run from devcontainers and will be added later.
+      # - name: Install Ninja & dependencies (Linux)
+      #   if: runner.os == 'Linux'
+
+      - name: Configure (${{ matrix.preset }})
+        run: cmake --preset ${{ matrix.preset }}
+
+      - name: Build (${{ matrix.preset }})
+        run: cmake --build --preset ${{ matrix.preset }}
