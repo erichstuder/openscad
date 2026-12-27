@@ -43,3 +43,10 @@ build\Release.
 If you encounter issues installing vcpkg packages, a solution is manually installing via `vcpkg install dep:x64-windows`, and disabling manifest mode installation. A helpful command for doing this can be found in `scripts/win-msvc-build.bat`
 
 For building OpenSCAD with GUI mode on (Work in Progress), a [branch](https://github.com/Sparsh-N/openscad/tree/msvc-gui) can be used. For this, you would need Qt and QScintilla installed and compiled from source, not vcpkg.
+
+
+
+------new documentation-------
+In VS Code use Ctrl+Shift+P and type `CMake: Edit CMake Cache (UI)` and to variables. For example:
+- `HEADLESS=ON` and `USE_QT6=OFF` for headless build
+- `HEADLESS=OFF` and `USE_QT6=ON` for GUI build

@@ -16,12 +16,19 @@
                 "lhs": "${hostSystemName}",
                 "rhs": "Windows"
             },
+            "toolset": {
+                "value": "v143",
+                "strategy": "external"
+            },
+            "environment": {
+                "PATH": "C:/vcpkg_openscad/x64-windows/tools/gettext/bin;$penv{PATH}"
+            },
             "cacheVariables": {
                 "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
-                "USE_BUILTIN_OPENCSG": "ON",
-                "CMAKE_C_COMPILER": "cl.exe",
-                "CMAKE_CXX_COMPILER": "cl.exe",
-                "CMAKE_MAKE_PROGRAM": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\Ninja\\ninja.exe"
+                "CMAKE_EXE_LINKER_FLAGS": "/MANIFEST:NO",
+                "VCPKG_INSTALLED_DIR": "C:/vcpkg_openscad",
+                "VCPKG_INSTALL_OPTIONS": "--clean-after-build",
+                "USE_BUILTIN_OPENCSG": "ON"
             }
         },
         {
