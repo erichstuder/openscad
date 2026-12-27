@@ -2,8 +2,6 @@ name: Build All CMake Presets
 
 on:
   push:
-    branches:
-      - master
   pull_request:
     branches:
       - master
