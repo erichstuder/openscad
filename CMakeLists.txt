@@ -266,9 +266,6 @@ if (MSVC) # For MSVC, errors show up when using c++ 17 for build.
   set_target_properties(OpenSCADLibInternal svg OpenSCADExe PROPERTIES
     CXX_STANDARD 20
   )
-  if(MSVC_VERSION LESS 1930 OR MSVC_VERSION GREATER_EQUAL 1950)
-    message(FATAL_ERROR "Requires Visual Studio 2022 (v143, MSVC 14.30-14.49). Found: ${MSVC_VERSION}")
-  endif()
 else()
   set_target_properties(OpenSCADLibInternal svg OpenSCADExe PROPERTIES
     CXX_STANDARD 17

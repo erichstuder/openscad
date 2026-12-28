@@ -16,10 +16,6 @@
                 "lhs": "${hostSystemName}",
                 "rhs": "Windows"
             },
-            "toolset": {
-                "value": "v143",
-                "strategy": "external"
-            },
             "environment": {
                 "PATH": "C:/vcpkg_openscad/x64-windows/tools/gettext/bin;$penv{PATH}"
             },
