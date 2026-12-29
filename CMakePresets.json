@@ -17,7 +17,7 @@
                 "rhs": "Windows"
             },
             "environment": {
-                "PATH": "C:/vcpkg_openscad/x64-windows/tools/gettext/bin;$penv{PATH}"
+                "PATH": "C:/vcpkg_openscad/x64-windows/tools/gettext/bin;C:/Program Files/Git/bin;$penv{PATH}"
             },
             "cacheVariables": {
                 "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
