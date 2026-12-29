@@ -16,16 +16,16 @@ jobs:
       matrix:
         include:
           - preset: windows-x64-debug
-            os: windows-2022
+            os: windows-latest
             arch: x64
           - preset: windows-x64-release
-            os: windows-2022
+            os: windows-latest
             arch: x64
           - preset: windows-x86-debug
-            os: windows-2022
+            os: windows-latest
             arch: amd64_x86
           - preset: windows-x86-release
-            os: windows-2022
+            os: windows-latest
             arch: amd64_x86
           # linux will run from devcontainers and will be added later.
           # - preset: linux-debug
@@ -34,15 +34,23 @@ jobs:
           #   os: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           submodules: recursive
 
-      - name: Setup MSVC v143 (Windows)
+      - name: Setup MSVC (Windows)
         if: runner.os == 'Windows'
-        uses: ilammy/msvc-dev-cmd@v1
+        uses: TheMrMilchmann/setup-msvc-dev@v4
         with:
           arch: ${{ matrix.arch }}
+
+      - name: Cache vcpkg binary archives (Windows)
+        if: runner.os == 'Windows'
+        uses: actions/cache@v6
+        with:
+          path: ${{ github.workspace }}/.vcpkg-cache
+          key: vcpkg-${{ runner.os }}-${{ matrix.arch }}-${{ hashFiles('vcpkg.json') }}
+          restore-keys: vcpkg-${{ runner.os }}-${{ matrix.arch }}-
 
       # Linux will run from devcontainers and will be added later.
       # - name: Install Ninja & dependencies (Linux)
