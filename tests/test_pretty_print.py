@@ -497,12 +497,12 @@ def main():
     if os.environ.get("CI"):
         # relative path because this ultimately this file will end up inside a zip archive
         report_path = html_filename.replace(os.getcwd() + os.path.sep, "")
-        print("report saved:\n", report_path)
+        # print("report saved:\n", report_path)
     else:
         report_path = os.path.abspath(html_filename)
         report_uri = pathlib.Path(report_path).as_uri()
         report_link = f"\033]8;;{report_uri}\033\\{report_path}\033]8;;\033\\"
-        print("report saved:\n", report_link)
+        # print("report saved:\n", report_link)
 
     debug('test_pretty_print complete')
 
